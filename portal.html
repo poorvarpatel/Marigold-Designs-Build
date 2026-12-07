@@ -5,50 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#58011c">
 <meta name="robots" content="noindex">
-<title>Your Event | Marigold Designs</title>
+<title>Portal | Marigold Designs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-body{visibility:hidden} /* shown once auth state is known, to avoid a flash */
-.card{max-width:460px;text-align:center;padding:40px 34px 32px}
-.flower{font-size:28px;color:var(--orange)}
-h1{margin:10px 0 8px;font-size:28px}
-p{margin:0 0 10px;font-size:16px;line-height:1.55}
-.email{font-weight:400;color:var(--burgundy)}
-.soon{
-  margin:22px 0 4px;
-  padding:14px 16px;
-  background:#f3ecdf;
-  border:1px solid #ddceae;
-  border-radius:10px;
-  font-size:15px;
-}
-.button{
-  margin-top:26px;
-  font-size:13px;
-  color:var(--burgundy);
-  background:none;
-  border:1px solid var(--burgundy);
-  padding:10px 22px;
-}
-.button:hover{background:var(--burgundy);color:#fffaf2}
-.role-tag{margin:0 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy)}
-.view h2{margin:24px 0 10px;font-family:"Josefin Sans",system-ui,sans-serif;font-weight:400;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
-.people{list-style:none;margin:0;padding:0;text-align:left;font-size:15px}
-.people li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(74,42,32,.15)}
-.people .who{overflow-wrap:anywhere}
-.people select,.add select,.add input{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid rgba(74,42,32,.25);border-radius:8px;padding:7px 8px}
-.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.add input{flex:1 1 180px;min-width:0}
-.add .button{margin-top:0;padding:8px 16px}
-.hint{margin-top:12px;font-size:13px;opacity:.75}
-.status{min-height:1.4em;margin-top:10px;font-size:14px;color:var(--burgundy)}
-</style>
+<style>body{visibility:hidden} /* shown once auth state is known, to avoid a flash */</style>
 <script src="config.js" defer></script>
-  <script type="module" crossorigin src="/assets/portal-BfwjLGau.js"></script>
+  <script type="module" crossorigin src="/assets/portal-D7DuePmm.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/site-OPclLSaS.js">
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-CLcXU_4U.js">
+  <link rel="stylesheet" crossorigin href="/assets/portal-DDxXcESx.css">
   <link rel="stylesheet" crossorigin href="/assets/site-DbityPoc.css">
 </head>
 <body>
@@ -60,41 +25,17 @@ p{margin:0 0 10px;font-size:16px;line-height:1.55}
 </header>
 
 
-<main class="card">
-  <div class="flower" aria-hidden="true">✳</div>
-  <h1>Welcome back</h1>
-  <p>You’re signed in as <span class="email" id="email"></span>.</p>
-  <p class="role-tag" id="role-tag"></p>
+<main class="card" id="portal">
+  <header class="portal-head">
+    <div>
+      <h1>Welcome back</h1>
+      <p class="who">Signed in as <span class="email" id="email"></span> · <span class="role-tag" id="role-tag"></span></p>
+    </div>
+    <button class="button ghost small" id="signout" type="button">Sign out</button>
+  </header>
 
-  <!-- Owner (Panna) and Tech (site admin): see everyone and set what each person can see. -->
-  <section class="view" id="view-owner" hidden>
-    <h2>People</h2>
-    <ul class="people" id="people"></ul>
-    <form class="add" id="add-person">
-      <input id="add-email" type="email" placeholder="Email address" aria-label="Email address" required maxlength="254">
-      <select id="add-role" aria-label="Role">
-        <option value="client">Client</option>
-        <option value="worker">Team</option>
-        <option value="owner">Owner</option>
-        <option value="tech">Tech</option>
-      </select>
-      <button class="button" type="submit">Save</button>
-    </form>
-    <p class="status" id="people-status" role="status" aria-live="polite"></p>
-    <p class="hint">This sets what someone sees after they sign in. Anyone not listed here sees the client view.</p>
-  </section>
-
-  <!-- Worker: staff space. -->
-  <section class="view" id="view-worker" hidden>
-    <div class="soon">Team space. Upcoming events and setup notes will appear here.</div>
-  </section>
-
-  <!-- Client: their own event. -->
-  <section class="view" id="view-client" hidden>
-    <div class="soon">Your event details are coming soon. We’re putting the finishing touches on this space — thank you for your patience.</div>
-  </section>
-
-  <button class="button" id="signout" type="button">Sign out</button>
+  <!-- Filled in by portal/app.js with the view for this person's role. -->
+  <div id="view"></div>
 </main>
 
 <footer>Marigold Designs · By Panna Patel</footer>
