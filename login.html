@@ -24,6 +24,13 @@ input{
   padding:11px 12px;
 }
 input:focus-visible{outline:2px solid var(--burgundy);outline-offset:1px;border-color:transparent}
+.pw{position:relative}
+.pw input{padding-right:48px}
+.pw-eye{position:absolute;top:0;right:0;bottom:0;width:46px;display:grid;place-items:center;padding:0;border:0;border-radius:0 8px 8px 0;background:none;color:var(--ink);opacity:.7;cursor:pointer}
+.pw-eye:hover,.pw-eye[aria-pressed="true"]{opacity:1;color:var(--burgundy)}
+.pw-eye:focus-visible{outline:2px solid var(--burgundy);outline-offset:-3px}
+.pw-eye .slash{display:none}
+.pw-eye[aria-pressed="true"] .slash{display:block}
 .button{width:100%;margin-top:24px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}
 .text-link{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--burgundy);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -41,7 +48,7 @@ input:focus-visible{outline:2px solid var(--burgundy);outline-offset:1px;border-
 .back a{color:var(--burgundy)}
 </style>
 <script src="config.js" defer></script>
-  <script type="module" crossorigin src="/assets/login-CEhFhlCj.js"></script>
+  <script type="module" crossorigin src="/assets/login-Ds_KCp_c.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/site-OPclLSaS.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-CLcXU_4U.js">
   <link rel="stylesheet" crossorigin href="/assets/site-CB9sxj-H.css">
@@ -64,7 +71,14 @@ input:focus-visible{outline:2px solid var(--burgundy);outline-offset:1px;border-
     <label for="email">Email</label>
     <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128">
+    <div class="pw">
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128">
+      <button class="pw-eye" id="pw-eye" type="button" aria-label="Show password" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/>
+        </svg>
+      </button>
+    </div>
     <button class="button" id="submit" type="submit">Sign in</button>
     <div class="row">
       <button class="text-link" id="forgot" type="button">Forgot password?</button>
