@@ -115,18 +115,35 @@ body{position:relative}
    one leaves paper on the left. The logo is centred above the flower. */
 @media(max-aspect-ratio:1/1){
   .welcome{
-    --art-h:max(var(--vh), min(100vw*1752/898, var(--vh)/.85));
+    --under:0px;   /* how far the page runs on below the screen's edge (see "Safari on iPhone" below) */
+    --art-h:max(var(--vh) + var(--under), min(100vw*1752/898, var(--vh)/.85));
     --art-w:calc(var(--art-h)*898/1752);
     --brand-w:clamp(190px, min(74vw, var(--vh)*.46), 520px);
     --tag:.04;
     --tile:calc(var(--art-w)*384/898);
     justify-content:flex-start;
-    padding:max(64px, var(--vh)*.127) 0 calc(var(--vh) - var(--art-h)*.559);   /* the words end before the flower begins */
+    min-height:calc(var(--vh) + var(--under));
+    padding:max(64px, var(--vh)*.127) 0 calc(var(--under) + var(--vh) - var(--art-h)*.559);   /* the words end before the flower begins */
   }
-  .art img{bottom:calc(var(--vh) - var(--art-h))}
+  .art img{bottom:calc(var(--vh) + var(--under) - var(--art-h))}
   .brand{margin-left:auto;margin-right:auto}
   .brand .tag1{margin-top:calc(var(--brand-w)*.02)}
   .brand .tag2{margin-top:calc(var(--brand-w)*.03)}
+}
+
+/* ---------- Safari on iPhone (iOS 26 and later): the artwork reaches the bottom of the screen ----------
+   That Safari floats its address bar over the page and shows whatever the page has
+   below the screen's edge behind it; a page exactly one screen tall has nothing
+   there, so the bar sat on a plain ivory band. Here the paper and the artwork run
+   on 120px further (the bar's band is 99px), and the picture is a little larger so
+   it covers that. The page is held still so the extra never scrolls into view; the
+   script at the foot of the page lets someone who has zoomed in move around.
+   The two tests pick out iPhone browsers from iOS 26 on; everywhere else nothing changes. */
+@supports (-webkit-touch-callout:none) and (color:contrast-color(red)){
+  @media(max-aspect-ratio:1/1) and (max-width:700px){
+    .welcome{--under:120px}
+    html:not(.zoomed){touch-action:pinch-zoom}
+  }
 }
 
 /* ---------- Phones: the links fold into a menu button ---------- */
@@ -175,5 +192,15 @@ body{position:relative}
     <p class="tag2">By Panna Patel</p>
   </div>
 </main>
+<script>
+/* Safari on iPhone holds this page still (see "Safari on iPhone" in the styles). Someone who zooms in
+   can move around it; zooming back out puts the page back where it rests. Other browsers skip this. */
+if (window.visualViewport && CSS.supports("(-webkit-touch-callout:none) and (color:contrast-color(red))"))
+  visualViewport.addEventListener("resize", () => {
+    const zoomed = visualViewport.scale > 1.01;
+    document.documentElement.classList.toggle("zoomed", zoomed);
+    if (!zoomed) scrollTo(0, 0);
+  });
+</script>
 </body>
 </html>
