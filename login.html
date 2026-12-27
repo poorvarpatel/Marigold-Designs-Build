@@ -14,8 +14,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/MarigoldDisplay-Regular-DNj__gDV.woff2" crossorigin><!-- fetched early, so the heading is drawn in its own lettering from the first moment -->
 <style>@view-transition{navigation:auto}</style><!-- page-to-page blend: must sit here, before the page body, to count; see site.css -->
 <style>
-/* "Client login" is set in Marigold Display, the logo's typeface (marigold-font.css), large enough to read as the card's heading, with a little room under it. */
-h1{font-family:"Marigold Display","Josefin Sans",system-ui,sans-serif;font-weight:400;font-synthesis:none;letter-spacing:.08em;font-size:34px;line-height:1;margin-bottom:12px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}   /* the last two stop a Mac from thickening the letters */
+/* "Client login" is set in Marigold Display, the logo's typeface (marigold-font.css), large enough to read as the card's heading, with a little room under it.
+   It is written as ".card h1" so that it wins over the plain "h1" rule in site.css, which the published site loads after this block. */
+.card h1{font-family:"Marigold Display","Josefin Sans",system-ui,sans-serif;font-weight:400;font-synthesis:none;letter-spacing:.08em;font-size:34px;line-height:1;margin-bottom:12px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}   /* the last two stop a Mac from thickening the letters */
 .sub{margin:0 0 24px;font-size:15px;opacity:.8;letter-spacing:.06em}
 label{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 6px;color:var(--ink)}
 input{
